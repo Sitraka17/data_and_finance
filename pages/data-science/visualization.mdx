@@ -1,0 +1,161 @@
+# Data Visualization
+
+Effective data visualization communicates insights clearly and enables better decision-making in data science and finance.
+
+## Principles of Good Visualization
+
+### Clarity
+- Use appropriate chart types for your data
+- Avoid clutter and unnecessary elements
+- Use color purposefully
+
+### Accuracy
+- Ensure scales and axes are correct
+- Represent data honestly
+- Include uncertainty when appropriate
+
+### Context
+- Provide titles and labels
+- Include data sources
+- Add explanatory text
+
+## Chart Types and When to Use Them
+
+### Bar Charts
+Compare categories:
+```python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Sample data
+categories = ['A', 'B', 'C', 'D']
+values = [23, 45, 56, 78]
+
+plt.figure(figsize=(8, 6))
+plt.bar(categories, values, color='skyblue')
+plt.title('Category Comparison')
+plt.xlabel('Categories')
+plt.ylabel('Values')
+plt.show()
+```
+
+### Line Charts
+Show trends over time:
+```python
+import pandas as pd
+
+# Time series data
+dates = pd.date_range('2023-01-01', periods=100)
+values = np.cumsum(np.random.randn(100)) + 100
+
+plt.figure(figsize=(10, 6))
+plt.plot(dates, values)
+plt.title('Time Series Trend')
+plt.xlabel('Date')
+plt.ylabel('Value')
+plt.xticks(rotation=45)
+plt.show()
+```
+
+### Scatter Plots
+Show relationships between variables:
+```python
+# Generate correlated data
+x = np.random.normal(0, 1, 200)
+y = 2 * x + np.random.normal(0, 0.5, 200)
+
+plt.figure(figsize=(8, 6))
+plt.scatter(x, y, alpha=0.6)
+plt.title('Variable Relationship')
+plt.xlabel('X Variable')
+plt.ylabel('Y Variable')
+
+# Add trend line
+z = np.polyfit(x, y, 1)
+p = np.poly1d(z)
+plt.plot(x, p(x), "r--")
+plt.show()
+```
+
+### Heatmaps
+Show correlations or density:
+```python
+# Correlation matrix
+data = pd.DataFrame({
+    'A': np.random.randn(100),
+    'B': np.random.randn(100),
+    'C': np.random.randn(100),
+    'D': np.random.randn(100)
+})
+
+correlation_matrix = data.corr()
+
+plt.figure(figsize=(8, 6))
+sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', center=0)
+plt.title('Correlation Heatmap')
+plt.show()
+```
+
+## Advanced Visualization
+
+### Interactive Plots with Plotly
+```python
+import plotly.express as px
+
+# Interactive scatter plot
+df = px.data.iris()
+fig = px.scatter(df, x="sepal_width", y="sepal_length", color="species",
+                 size="petal_length", hover_data=["petal_width"])
+fig.show()
+```
+
+### Financial Charts
+Candlestick charts for price data:
+```python
+import mplfinance as mpf
+
+# Sample OHLC data
+data = pd.DataFrame({
+    'Date': pd.date_range('2023-01-01', periods=50),
+    'Open': np.random.uniform(100, 110, 50),
+    'High': np.random.uniform(105, 115, 50),
+    'Low': np.random.uniform(95, 105, 50),
+    'Close': np.random.uniform(100, 110, 50)
+})
+
+data.set_index('Date', inplace=True)
+mpf.plot(data, type='candle', style='charles', volume=False)
+```
+
+## Dashboard Creation
+
+### Streamlit
+Simple web apps for data exploration:
+```python
+import streamlit as st
+
+st.title("Data Dashboard")
+st.header("Key Metrics")
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Revenue", "$1.2M", "8%")
+col2.metric("Users", "1,234", "12%")
+col3.metric("Conversion", "3.4%", "-2%")
+
+# Interactive chart
+chart_data = pd.DataFrame(np.random.randn(20, 3), columns=['A', 'B', 'C'])
+st.line_chart(chart_data)
+```
+
+## Best Practices
+
+- **Know Your Audience**: Tailor complexity to viewers
+- **Tell a Story**: Guide viewers through insights
+- **Use Consistent Styling**: Maintain professional appearance
+- **Test on Different Devices**: Ensure accessibility
+
+## Next Steps
+
+- [Data Science Fundamentals](fundamentals) - Understanding your data
+- [Machine Learning](machine-learning) - Visualizing model results
+- [Finance Projects](../../projects/portfolio) - Financial data visualization
