@@ -1,0 +1,180 @@
+# Financial Modeling
+
+Financial modeling involves creating mathematical representations of financial situations to analyze potential outcomes and make informed decisions.
+
+## Types of Financial Models
+
+### Valuation Models
+Determine the economic value of assets:
+
+- **Discounted Cash Flow (DCF)**: Value based on future cash flows
+- **Comparable Company Analysis**: Value relative to similar companies
+- **Precedent Transactions**: Value based on historical deals
+
+### Risk Models
+Assess and manage financial risk:
+
+- **Value at Risk (VaR)**: Maximum potential loss
+- **Stress Testing**: Performance under extreme conditions
+- **Monte Carlo Simulation**: Probability distributions of outcomes
+
+### Budgeting Models
+Plan and track financial performance:
+
+- **Income Statement Projections**
+- **Cash Flow Forecasting**
+- **Balance Sheet Modeling**
+
+## Building a DCF Model
+
+### Step 1: Project Cash Flows
+```python
+import numpy as np
+import pandas as pd
+
+def project_revenue(growth_rates, initial_revenue):
+    """
+    Project future revenues based on growth rates
+    """
+    revenues = [initial_revenue]
+    for rate in growth_rates:
+        revenues.append(revenues[-1] * (1 + rate))
+    return revenues[1:]  # Exclude initial year
+
+# Example
+growth_rates = [0.10, 0.08, 0.06, 0.04, 0.03]  # 5-year growth
+initial_rev = 1000000
+future_revenues = project_revenue(growth_rates, initial_rev)
+print("Future Revenues:", [f"${rev:,.0f}" for rev in future_revenues])
+```
+
+### Step 2: Calculate Free Cash Flow
+```python
+def calculate_fcf(revenues, operating_margin, tax_rate, capex, depreciation, nwc_change):
+    """
+    Calculate Free Cash Flow
+    """
+    ebit = revenues * operating_margin
+    nopat = ebit * (1 - tax_rate)
+    investments = capex - depreciation + nwc_change
+    fcf = nopat - investments
+    return fcf
+
+# Example assumptions
+operating_margin = 0.25
+tax_rate = 0.30
+capex = 200000
+depreciation = 150000
+nwc_change = 50000
+
+fcf = calculate_fcf(future_revenues[0], operating_margin, tax_rate,
+                   capex, depreciation, nwc_change)
+print(f"Free Cash Flow: ${fcf:,.0f}")
+```
+
+### Step 3: Discount Cash Flows
+```python
+def calculate_pv(fcf, discount_rate, terminal_growth, years):
+    """
+    Calculate Present Value using DCF
+    """
+    pv_fcf = 0
+    for i in range(len(fcf)):
+        pv_fcf += fcf[i] / (1 + discount_rate) ** (i + 1)
+
+    # Terminal value
+    terminal_value = fcf[-1] * (1 + terminal_growth) / (discount_rate - terminal_growth)
+    pv_terminal = terminal_value / (1 + discount_rate) ** years
+
+    return pv_fcf + pv_terminal
+
+# Example
+discount_rate = 0.12
+terminal_growth = 0.025
+fcf_projections = [calculate_fcf(rev, operating_margin, tax_rate,
+                                capex, depreciation, nwc_change)
+                  for rev in future_revenues]
+
+enterprise_value = calculate_pv(fcf_projections, discount_rate,
+                               terminal_growth, len(fcf_projections))
+print(f"Enterprise Value: ${enterprise_value:,.0f}")
+```
+
+## Monte Carlo Simulation
+
+Assess risk by simulating multiple scenarios:
+```python
+def monte_carlo_simulation(initial_investment, expected_return, volatility, periods, simulations):
+    """
+    Monte Carlo simulation for investment returns
+    """
+    results = []
+
+    for _ in range(simulations):
+        returns = np.random.normal(expected_return, volatility, periods)
+        portfolio_value = initial_investment
+
+        for ret in returns:
+            portfolio_value *= (1 + ret)
+
+        results.append(portfolio_value)
+
+    return results
+
+# Example
+initial = 100000
+expected_return = 0.08
+volatility = 0.15
+periods = 10
+simulations = 10000
+
+final_values = monte_carlo_simulation(initial, expected_return, volatility,
+                                    periods, simulations)
+
+print(f"Expected Value: ${np.mean(final_values):,.0f}")
+print(f"5th Percentile: ${np.percentile(final_values, 5):,.0f}")
+print(f"95th Percentile: ${np.percentile(final_values, 95):,.0f}")
+```
+
+## Model Validation and Sensitivity Analysis
+
+### Sensitivity Analysis
+Test how changes in assumptions affect outcomes:
+```python
+def sensitivity_analysis(base_value, variable_ranges):
+    """
+    Perform sensitivity analysis on key variables
+    """
+    results = {}
+    for var_name, values in variable_ranges.items():
+        var_results = []
+        for val in values:
+            # Recalculate model with new variable value
+            # This would call your main valuation function
+            result = base_value * (1 + (val - 0.10))  # Simplified
+            var_results.append(result)
+        results[var_name] = var_results
+    return results
+
+# Example ranges
+ranges = {
+    'discount_rate': [0.08, 0.10, 0.12, 0.14],
+    'growth_rate': [0.02, 0.03, 0.04, 0.05]
+}
+
+sensitivity = sensitivity_analysis(enterprise_value, ranges)
+```
+
+## Best Practices
+
+- **Keep it Simple**: Complex models are harder to understand and maintain
+- **Document Assumptions**: Clearly state all inputs and their sources
+- **Test Scenarios**: Use best/worst case and most likely scenarios
+- **Regular Updates**: Review and update models as new information becomes available
+- **Error Checking**: Build in validation checks
+
+## Next Steps
+
+- [Finance Basics](basics) - Core financial concepts
+- [Quantitative Finance](quant) - Advanced mathematical techniques
+- [Portfolio Projects](../../projects/portfolio) - Hands-on modeling
