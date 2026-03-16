@@ -1,0 +1,78 @@
+# Data Science Fundamentals
+
+Data science combines statistics, programming, and domain expertise to extract insights from data. This foundation builds on Python programming skills.
+
+## The Data Science Process
+
+1. **Problem Definition**: Clearly state the business or research question
+2. **Data Collection**: Gather relevant data from various sources
+3. **Data Cleaning**: Handle missing values, outliers, and inconsistencies
+4. **Exploratory Data Analysis**: Understand data distributions and relationships
+5. **Modeling**: Apply statistical or machine learning techniques
+6. **Validation**: Test model performance and robustness
+7. **Communication**: Present findings clearly and actionable
+
+## Statistical Concepts
+
+### Descriptive Statistics
+Summarizing and describing data characteristics:
+
+```python
+import pandas as pd
+import numpy as np
+
+# Sample data
+data = [1, 2, 3, 4, 5, 100]  # Note the outlier
+
+# Measures of central tendency
+mean = np.mean(data)
+median = np.median(data)
+mode = pd.Series(data).mode()[0]
+
+# Measures of dispersion
+variance = np.var(data)
+std_dev = np.std(data)
+range_val = max(data) - min(data)
+
+print(f"Mean: {mean}, Median: {median}, Std Dev: {std_dev}")
+```
+
+### Probability Distributions
+Understanding data distributions is crucial for modeling:
+
+- **Normal Distribution**: Bell-shaped curve, many natural phenomena
+- **Binomial Distribution**: Success/failure outcomes
+- **Poisson Distribution**: Count of events in fixed interval
+
+## Data Visualization
+
+Effective visualization communicates insights clearly:
+
+```python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Create sample data
+x = np.random.normal(0, 1, 1000)
+y = np.random.normal(0, 1, 1000)
+
+# Scatter plot
+plt.figure(figsize=(8, 6))
+plt.scatter(x, y, alpha=0.5)
+plt.title('Normal Distribution Scatter Plot')
+plt.xlabel('X values')
+plt.ylabel('Y values')
+plt.show()
+```
+
+## Correlation vs Causation
+
+- **Correlation**: Two variables move together
+- **Causation**: One variable causes changes in another
+- Always be cautious about inferring causation from correlation
+
+## Next Steps
+
+- [Machine Learning](machine-learning) - Predictive modeling techniques
+- [Visualization](visualization) - Advanced plotting and dashboards
+- [Python Data Tools](../../python/data-tools) - Essential programming skills

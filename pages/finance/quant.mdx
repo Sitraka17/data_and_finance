@@ -1,0 +1,93 @@
+# Quantitative Finance
+
+Quantitative finance applies mathematical models, statistical analysis, and computational techniques to financial markets and investments. This field combines finance theory with programming to make data-driven investment decisions.
+
+## Key Concepts
+
+### Risk and Return
+Understanding the trade-off between risk and return is fundamental to quantitative finance:
+
+- **Expected Return**: The anticipated gain or loss from an investment
+- **Volatility**: Measure of price variation over time
+- **Sharpe Ratio**: Risk-adjusted return measure
+
+```python
+import numpy as np
+
+def sharpe_ratio(returns, risk_free_rate=0.02):
+    """
+    Calculate Sharpe ratio for a series of returns
+    """
+    excess_returns = returns - risk_free_rate
+    return np.mean(excess_returns) / np.std(excess_returns)
+
+# Example usage
+monthly_returns = np.array([0.01, 0.02, -0.01, 0.03, 0.015])
+sharpe = sharpe_ratio(monthly_returns)
+print(f"Sharpe Ratio: {sharpe:.2f}")
+```
+
+### Portfolio Optimization
+Modern Portfolio Theory (MPT) helps construct optimal investment portfolios:
+
+- **Diversification**: Spreading investments to reduce risk
+- **Efficient Frontier**: Set of optimal portfolios offering highest return for given risk
+- **Capital Asset Pricing Model (CAPM)**: Relationship between risk and expected return
+
+### Time Series Analysis
+Financial data is inherently temporal:
+
+- **Stationarity**: Statistical properties constant over time
+- **Autocorrelation**: Correlation between time series values
+- **ARIMA Models**: Forecasting future values based on past patterns
+
+## Quantitative Trading Strategies
+
+### Mean Reversion
+Assets tend to return to their long-term average:
+
+```python
+def mean_reversion_signal(price, window=20):
+    """
+    Simple mean reversion trading signal
+    """
+    ma = price.rolling(window=window).mean()
+    std = price.rolling(window=window).std()
+    z_score = (price - ma) / std
+
+    # Buy signal when price is below mean - 2 std
+    # Sell signal when price is above mean + 2 std
+    return z_score
+```
+
+### Momentum Trading
+Assets that have performed well tend to continue performing well:
+
+```python
+def momentum_signal(returns, window=12):
+    """
+    Momentum trading signal based on past performance
+    """
+    momentum = returns.rolling(window=window).sum()
+    return momentum
+```
+
+## Tools and Libraries
+
+- **NumPy/Pandas**: Data manipulation and analysis
+- **SciPy**: Scientific computing and statistical functions
+- **StatsModels**: Statistical modeling and econometrics
+- **TA-Lib**: Technical analysis library
+- **QuantLib**: Quantitative finance library
+
+## Risk Management
+
+- **Value at Risk (VaR)**: Maximum potential loss over a period
+- **Expected Shortfall**: Average loss beyond VaR
+- **Stress Testing**: Simulating extreme market conditions
+
+## Getting Started
+
+1. [Finance Basics](../basics) - Core financial concepts
+2. [Python Data Tools](../../python/data-tools) - Essential programming skills
+3. [Portfolio Analysis](../../projects/portfolio) - Hands-on portfolio construction

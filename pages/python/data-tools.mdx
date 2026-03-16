@@ -1,0 +1,63 @@
+# Data Tools in Python
+
+Python's ecosystem provides powerful libraries for data manipulation, analysis, and visualization that form the foundation for both data science and finance applications.
+
+## Core Data Libraries
+
+### NumPy
+The fundamental package for scientific computing with Python. It provides:
+- N-dimensional arrays
+- Mathematical functions
+- Linear algebra operations
+- Random number generation
+
+```python
+import numpy as np
+
+# Create arrays
+arr = np.array([1, 2, 3, 4, 5])
+matrix = np.array([[1, 2], [3, 4]])
+
+# Mathematical operations
+result = np.sum(arr)
+mean_val = np.mean(arr)
+```
+
+### Pandas
+Essential for data manipulation and analysis:
+- DataFrame and Series data structures
+- Data cleaning and preprocessing
+- Time series analysis
+- Data aggregation and grouping
+
+```python
+import pandas as pd
+
+# Create DataFrame
+df = pd.DataFrame({
+    'A': [1, 2, 3],
+    'B': [4, 5, 6]
+})
+
+# Data operations
+df['C'] = df['A'] + df['B']
+grouped = df.groupby('A').mean()
+```
+
+### Matplotlib & Seaborn
+Visualization libraries for data exploration:
+- Static, animated, and interactive plots
+- Statistical graphics
+- Customizable styling
+
+## Connection to Data Science & Finance
+
+These tools serve as the building blocks for:
+- **Data Science**: Statistical analysis, machine learning preprocessing, exploratory data analysis
+- **Finance**: Time series analysis, portfolio optimization, risk modeling, financial data visualization
+
+## Next Steps
+
+- [Python Basics](../basics) - If you're new to Python
+- [Data Science Fundamentals](../../data-science/fundamentals) - Apply these tools to data science
+- [Finance Basics](../../finance/basics) - Use these tools for financial analysis

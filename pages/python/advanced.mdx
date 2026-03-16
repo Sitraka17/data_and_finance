@@ -1,0 +1,101 @@
+# Advanced Python
+
+This section covers advanced Python concepts essential for complex data science and finance applications.
+
+## Object-Oriented Programming
+
+### Classes and Objects
+```python
+class FinancialInstrument:
+    def __init__(self, symbol, price):
+        self.symbol = symbol
+        self.price = price
+
+    def get_value(self):
+        return self.price
+
+class Stock(FinancialInstrument):
+    def __init__(self, symbol, price, dividend_yield):
+        super().__init__(symbol, price)
+        self.dividend_yield = dividend_yield
+
+    def get_dividend(self):
+        return self.price * self.dividend_yield
+```
+
+## Decorators and Generators
+
+### Decorators
+Functions that modify other functions:
+```python
+def timing_decorator(func):
+    def wrapper(*args, **kwargs):
+        import time
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        print(f"{func.__name__} took {end - start:.2f} seconds")
+        return result
+    return wrapper
+
+@timing_decorator
+def expensive_calculation(n):
+    return sum(i**2 for i in range(n))
+```
+
+### Generators
+Memory-efficient iteration:
+```python
+def fibonacci_generator(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+# Usage
+for num in fibonacci_generator(10):
+    print(num)
+```
+
+## Error Handling and Logging
+
+### Exception Handling
+```python
+try:
+    result = risky_operation()
+except ValueError as e:
+    print(f"Value error: {e}")
+except Exception as e:
+    print(f"Unexpected error: {e}")
+finally:
+    cleanup_resources()
+```
+
+### Logging
+```python
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+def process_data(data):
+    logger.info("Starting data processing")
+    try:
+        # processing logic
+        logger.info("Data processing completed")
+    except Exception as e:
+        logger.error(f"Error processing data: {e}")
+        raise
+```
+
+## Performance Optimization
+
+- **List Comprehensions**: Efficient list creation
+- **NumPy Vectorization**: Fast numerical operations
+- **Profiling**: Identify performance bottlenecks
+- **Memory Management**: Understanding Python's garbage collection
+
+## Next Steps
+
+- [Python Basics](basics) - If you need fundamentals
+- [Data Tools](data-tools) - Essential libraries for data work

@@ -1,0 +1,104 @@
+# Finance Basics
+
+Understanding fundamental financial concepts is essential before diving into quantitative finance and algorithmic trading.
+
+## Core Financial Concepts
+
+### Time Value of Money
+Money today is worth more than money tomorrow due to earning potential:
+
+- **Present Value (PV)**: Current worth of future cash flows
+- **Future Value (FV)**: Value of current investment at future date
+- **Discount Rate**: Rate used to calculate present value
+
+```python
+def present_value(future_value, discount_rate, periods):
+    """
+    Calculate present value of a future sum
+    """
+    return future_value / (1 + discount_rate) ** periods
+
+def future_value(present_value, interest_rate, periods):
+    """
+    Calculate future value of a present sum
+    """
+    return present_value * (1 + interest_rate) ** periods
+
+# Example
+pv = present_value(1000, 0.05, 5)  # $783.53
+fv = future_value(1000, 0.05, 5)   # $1276.28
+```
+
+### Financial Instruments
+
+#### Stocks
+Ownership shares in a company:
+- **Common Stock**: Voting rights, potential dividends
+- **Preferred Stock**: Priority dividends, no voting rights
+
+#### Bonds
+Debt instruments issued by governments or corporations:
+- **Face Value**: Amount repaid at maturity
+- **Coupon Rate**: Interest rate paid periodically
+- **Maturity**: Date when principal is repaid
+
+#### Derivatives
+Financial contracts deriving value from underlying assets:
+- **Options**: Right but not obligation to buy/sell
+- **Futures**: Obligation to buy/sell at future date
+- **Swaps**: Exchange of cash flows
+
+## Financial Markets
+
+### Primary Markets
+Where new securities are issued:
+- Initial Public Offerings (IPOs)
+- Bond issuances
+
+### Secondary Markets
+Where existing securities are traded:
+- Stock exchanges (NYSE, NASDAQ)
+- Over-the-counter markets
+
+## Risk and Return
+
+### Types of Risk
+- **Systematic Risk**: Market-wide risk (cannot be diversified)
+- **Unsystematic Risk**: Company-specific risk (can be diversified)
+- **Credit Risk**: Risk of default
+- **Liquidity Risk**: Difficulty selling asset quickly
+
+### Return Calculations
+```python
+def calculate_returns(prices):
+    """
+    Calculate percentage returns from price series
+    """
+    return prices.pct_change().dropna()
+
+def annualized_return(total_return, periods, periods_per_year=252):
+    """
+    Convert total return to annualized return
+    """
+    return (1 + total_return) ** (periods_per_year / periods) - 1
+```
+
+## Financial Statements
+
+### Balance Sheet
+Snapshot of company's financial position:
+- Assets = Liabilities + Equity
+
+### Income Statement
+Company's profitability over period:
+- Revenue - Expenses = Net Income
+
+### Cash Flow Statement
+Cash inflows and outflows:
+- Operating, Investing, Financing activities
+
+## Next Steps
+
+- [Quantitative Finance](quant) - Mathematical modeling in finance
+- [Financial Modeling](modeling) - Building financial models
+- [Python Data Tools](../../python/data-tools) - Programming for finance
